@@ -452,9 +452,45 @@ function goalMath(c, targetPerDay) {
   };
 }
 
+function formatDate(date) {
+  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(date);
+}
+
+function renderHalving() {
+  const fill = $('epochFill');
+  if (!isNum(market.height)) {
+    setText('halvingEta', 'waiting for data');
+    setText('halvingDays', '-');
+    setText('halvingBlocks', '-');
+    setText('halvingDate', '-');
+    setText('halvingSubsidy', '-');
+    return;
+  }
+
+  const height = market.height;
+  const epoch = Math.floor(height / HALVING_INTERVAL);
+  const nextHeight = (epoch + 1) * HALVING_INTERVAL;
+  const remaining = nextHeight - height;
+  const msLeft = remaining * 600 * 1000;
+  const subsidy = 50 / Math.pow(2, epoch);
+  const progress = (height % HALVING_INTERVAL) / HALVING_INTERVAL;
+
+  setText('halvingEta', 'block ' + nf(0, 0).format(nextHeight));
+  setText('halvingDays', nf(0, 0).format(Math.floor(msLeft / 86400000)));
+  setText('halvingBlocks', nf(0, 0).format(remaining));
+  setText('halvingDate', formatDate(new Date(Date.now() + msLeft)));
+  setText('halvingSubsidy', num(subsidy, 4) + ' to ' + num(subsidy / 2, 4) + ' BTC');
+
+  if (fill) {
+    fill.style.width = (progress * 100).toFixed(1) + '%';
+    fill.parentElement.setAttribute('aria-valuenow', (progress * 100).toFixed(0));
+  }
+}
+
 function render() {
   const inp = readInputs();
   inputs = inp;
+  renderHalving();
   const c = compute(inp);
 
   if (!c) {

@@ -117,6 +117,29 @@
 
   </div>
 
+  <!-- halving countdown -->
+  <section class="card halving" aria-labelledby="halving-h">
+    <div class="halving-top">
+      <h2 id="halving-h">Next halving</h2>
+      <span class="halving-eta" id="halvingEta">-</span>
+    </div>
+    <div class="halving-main">
+      <div class="halving-days">
+        <span class="n" id="halvingDays">-</span>
+        <span class="k">days to go</span>
+      </div>
+      <dl class="halving-stats">
+        <div><dt>Blocks remaining</dt><dd id="halvingBlocks">-</dd></div>
+        <div><dt>Estimated date</dt><dd id="halvingDate">-</dd></div>
+        <div><dt>Subsidy</dt><dd id="halvingSubsidy">-</dd></div>
+      </dl>
+    </div>
+    <div class="epoch" role="progressbar" aria-label="Progress through current halving epoch" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="epoch-fill" id="epochFill"></div>
+    </div>
+    <p class="hint">Estimated from the current block height, assuming 10-minute blocks.</p>
+  </section>
+
   <!-- what $1000/week would take -->
   <section class="card goal" aria-labelledby="goal-h">
     <h2 id="goal-h">What $1,000 a week would actually take</h2>

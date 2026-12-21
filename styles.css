@@ -309,8 +309,101 @@ input[type="text"] { font-variant-numeric: tabular-nums; }
   color: var(--dim);
 }
 
-/* goal panel */
-.goal {
+/* halving countdown */
+.halving-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.halving-top h2 { margin: 0; }
+
+.halving-eta {
+  font-size: 0.76rem;
+  color: var(--dim);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+.halving-main {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.halving-days {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.halving-days .n {
+  font-size: 2.1rem;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.halving-days .k {
+  font-size: 0.7rem;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.halving-stats {
+  margin: 0;
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.halving-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.halving-stats dt {
+  font-size: 0.7rem;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.halving-stats dd {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.epoch {
+  height: 6px;
+  background: var(--panel-2);
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 16px 0 9px;
+}
+
+.epoch-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #ffb347);
+  transition: width 0.4s ease;
+}
+
+/* goal panel */.goal {
   border-color: rgba(247, 147, 26, 0.25);
   background:
     linear-gradient(180deg, rgba(247, 147, 26, 0.055), transparent 55%),
@@ -493,6 +586,9 @@ details[open] summary::before { content: "-"; }
   .status { font-size: 0.74rem; }
   .triple .v { font-size: 0.92rem; }
   .card { padding: 17px; }
+  .halving-main { gap: 18px; }
+  .halving-stats { gap: 18px; }
+  .halving-days .n { font-size: 1.8rem; }
   .breakdown dt { font-size: 0.79rem; }
   .breakdown dd { font-size: 0.83rem; }
 }

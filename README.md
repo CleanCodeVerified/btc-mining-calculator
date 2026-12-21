@@ -13,6 +13,7 @@ Live demo: https://cleancodeverified.github.io/btc-mining-calculator/
 - Hardware payback time
 - Profit at different electricity prices
 - A panel showing what $1,000 a week would actually require in hashrate, power and hardware
+- Halving countdown with estimated date, blocks remaining and progress through the current epoch
 - Shareable links: all inputs are stored in the URL hash
 - No dependencies, no build step, no tracking, no cookies
 - Falls back to cached data if the APIs are unreachable
@@ -26,7 +27,6 @@ python -m http.server 8080
 ```
 
 Then visit http://localhost:8080.
-
 
 ## Configuration
 
@@ -46,7 +46,6 @@ const CONFIG = {
 - `repoUrl`: used for the footer link.
 - `goalEfficiencyJPerTH`: ASIC efficiency assumed in the $1,000/week panel. 15 J/TH is a typical modern air-cooled unit.
 - `goalPricePerTH`: rough new ASIC price per TH/s, only used for the capex estimate.
-  
 
 ## How the math works
 
@@ -74,7 +73,6 @@ If a result looks too good, one of these is usually why.
 
 - Multi-coin support (KAS, XMR, LTC/DOGE)
 - Difficulty history chart
-- Halving countdown
 - CSV export
 
 ## Contributing
