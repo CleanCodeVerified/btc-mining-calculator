@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC Mining Calculator: Is Bitcoin mining profitable for you?</title>
+<meta name="description" content="Free, open-source Bitcoin mining profitability calculator. Live BTC price and network difficulty, break-even electricity price, hardware payback and what $1,000 a week would actually take.">
+<meta name="theme-color" content="#0b0d11">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BTC Mining Calculator">
+<meta property="og:description" content="Live price and difficulty. No sign-up, no ads, no affiliate links.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">₿</span>
+      <div class="brand-text">
+        <h1>BTC Mining Calculator</h1>
+        <p class="tagline">Live price and difficulty. No sign-up, no ads.</p>
+      </div>
+    </div>
+    <div class="status" role="status" aria-live="polite">
+      <span class="dot" id="statusDot" aria-hidden="true"></span>
+      <span id="statusText">Loading market data...</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="layout">
+
+    <!-- inputs -->
+    <section class="card" aria-labelledby="inputs-h">
+      <h2 id="inputs-h">Your setup</h2>
+
+      <div class="field">
+        <label for="preset">Preset</label>
+        <select id="preset"></select>
+        <p class="hint" id="presetHint">Pick a rig to fill in typical numbers, or edit anything below.</p>
+      </div>
+
+      <div class="field">
+        <label for="hashrate">Hashrate</label>
+        <div class="input-group">
+          <input id="hashrate" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="hashrate-hint">
+          <select id="unit" aria-label="Hashrate unit">
+            <option value="MH/s">MH/s</option>
+            <option value="GH/s">GH/s</option>
+            <option value="TH/s" selected>TH/s</option>
+            <option value="PH/s">PH/s</option>
+            <option value="EH/s">EH/s</option>
+          </select>
+        </div>
+        <p class="hint" id="hashrate-hint">The advertised hashrate is the best case. Expect 3-8% less in practice.</p>
+      </div>
+
+      <div class="field">
+        <label for="watts">Power draw (watts, at the wall)</label>
+        <input id="watts" type="text" inputmode="decimal" autocomplete="off" value="3250">
+        <p class="hint">Use a wattmeter. At the wall includes PSU losses.</p>
+      </div>
+
+      <div class="field">
+        <label for="rate">Electricity price ($ per kWh)</label>
+        <input id="rate" type="text" inputmode="decimal" autocomplete="off" value="0.10">
+        <p class="hint">Check your bill. This one number decides almost everything.</p>
+      </div>
+
+      <div class="field">
+        <label for="poolFee">Pool fee (%)</label>
+        <input id="poolFee" type="text" inputmode="decimal" autocomplete="off" value="2">
+      </div>
+
+      <div class="field">
+        <label for="hardwareCost">Hardware cost ($, optional)</label>
+        <input id="hardwareCost" type="text" inputmode="decimal" autocomplete="off" value="0" placeholder="0">
+        <p class="hint">Used only to estimate payback time.</p>
+      </div>
+    </section>
+
+    <!-- results -->
+    <section class="card results" aria-labelledby="results-h">
+      <div class="results-head">
+        <h2 id="results-h">Estimated profit</h2>
+        <button id="shareBtn" class="ghost-btn" type="button">Copy link</button>
+      </div>
+
+      <div class="headline" aria-live="polite">
+        <div class="headline-value" id="outNetDay">-</div>
+        <div class="headline-label">net per day</div>
+      </div>
+
+      <div class="triple">
+        <div class="t"><span class="k">per week</span><span class="v" id="outNetWeek">-</span></div>
+        <div class="t"><span class="k">per month</span><span class="v" id="outNetMonth">-</span></div>
+        <div class="t"><span class="k">per year</span><span class="v" id="outNetYear">-</span></div>
+      </div>
+
+      <dl class="breakdown">
+        <div><dt>BTC mined / day</dt><dd id="outBtcDay">-</dd></div>
+        <div><dt>Sats / day</dt><dd id="outSatsDay">-</dd></div>
+        <div><dt>Gross revenue / day</dt><dd id="outGross">-</dd></div>
+        <div><dt>Pool fee / day</dt><dd id="outFee">-</dd></div>
+        <div><dt>Power cost / day</dt><dd id="outPower">-</dd></div>
+        <div><dt>Your share of the network</dt><dd id="outShare">-</dd></div>
+        <div><dt>Break-even electricity</dt><dd id="outBreakEven">-</dd></div>
+        <div><dt>Hardware payback</dt><dd id="outRoi">-</dd></div>
+      </dl>
+
+      <p class="note">Transaction fees are excluded, so real revenue is usually a bit higher than this.</p>
+    </section>
+
+  </div>
+
+  <!-- what $1000/week would take -->
+  <section class="card goal" aria-labelledby="goal-h">
+    <h2 id="goal-h">What $1,000 a week would actually take</h2>
+    <div id="goalBody" class="goal-body">
+      <p class="muted">Waiting for market data...</p>
+    </div>
+  </section>
+
+  <!-- electricity price table -->
+  <section class="card" aria-labelledby="sens-h">
+    <h2 id="sens-h">Electricity price sensitivity</h2>
+    <p class="hint">Your same rig at different power prices. Mining is mostly a bet on cheap electricity.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">$/kWh</th>
+            <th scope="col">Profit / day</th>
+            <th scope="col">Profit / week</th>
+            <th scope="col">Profit / year</th>
+          </tr>
+        </thead>
+        <tbody id="sensBody">
+          <tr><td colspan="4" class="muted">Waiting for market data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- assumptions -->
+  <section class="card" aria-labelledby="math-h">
+    <h2 id="math-h">How the math works</h2>
+    <details open>
+      <summary>The formulas</summary>
+      <div class="math-body">
+        <p><strong>Network hashrate</strong> = difficulty * 2^32 / 600</p>
+        <p><strong>Your share</strong> = your hashrate / network hashrate</p>
+        <p><strong>BTC per day</strong> = your share * 144 blocks * block subsidy</p>
+        <p><strong>Net per day</strong> = revenue - pool fee - power cost</p>
+        <p><strong>Break-even electricity</strong> = (revenue - pool fee) / (kW * 24)</p>
+        <p class="muted">
+          The block subsidy halves every 210,000 blocks and is derived from the current chain height,
+          so it is always correct for the current epoch. Difficulty is assumed constant. In reality it
+          drifts upward over time, which slowly reduces revenue per machine.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>What this calculator leaves out</summary>
+      <div class="math-body">
+        <ul>
+          <li>Transaction fees per block (revenue is slightly understated).</li>
+          <li>Hardware resale, shipping, import duty, cooling and noise treatment.</li>
+          <li>Difficulty increases between now and whenever you actually mine.</li>
+          <li>Uptime losses. Most home rigs run 90-97% of the time, not 100%.</li>
+          <li>Taxes on mined coins.</li>
+        </ul>
+        <p class="muted">If a result looks too good, one of these is usually why.</p>
+      </div>
+    </details>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div id="donationBlock" class="donation" hidden>
+      <p class="donation-label">This project is free, with no ads, tracking or affiliate links.</p>
+      <div class="donation-row">
+        <code id="donationAddress"></code>
+        <button id="copyDonation" class="ghost-btn" type="button">Copy</button>
+      </div>
+    </div>
+    <p class="disclaimer">
+      Estimates only, not financial advice. Mining profitability depends on price, difficulty,
+      uptime and your actual power draw, all of which change. Do your own numbers first.
+    </p>
+    <p class="footer-links">
+      <a href="https://github.com/" id="repoLink" rel="noopener">Source on GitHub</a>
+      <span aria-hidden="true">·</span>
+      <span>MIT license</span>
+      <span aria-hidden="true">·</span>
+      <button id="refreshBtn" class="link-btn" type="button">Refresh market data</button>
+    </p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

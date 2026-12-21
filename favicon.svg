@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BTC Mining Calculator">
+  <rect width="64" height="64" rx="14" fill="#0b0d11"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#f7931a" stroke-opacity="0.35"/>
+  <text x="32" y="45" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34"
+        font-weight="700" fill="#f7931a" text-anchor="middle">₿</text>
+</svg>
