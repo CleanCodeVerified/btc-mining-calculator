@@ -27,13 +27,6 @@ python -m http.server 8080
 
 Then visit http://localhost:8080.
 
-## Deploy to GitHub Pages
-
-1. Create a public repo called `btc-mining-calculator` and push these files.
-2. Go to Settings > Pages > Source: Deploy from a branch, pick `main` and `/ (root)`.
-3. The site will be at `https://YOUR-USERNAME.github.io/btc-mining-calculator/`.
-
-There is no build step, so nothing else to configure.
 
 ## Configuration
 
@@ -50,12 +43,10 @@ const CONFIG = {
 };
 ```
 
-- `donationAddress`: your BTC receive address (`bc1...`, `1...` or `3...`). Leave it empty to hide the donation box. Never put a seed phrase or private key in this file.
 - `repoUrl`: used for the footer link.
 - `goalEfficiencyJPerTH`: ASIC efficiency assumed in the $1,000/week panel. 15 J/TH is a typical modern air-cooled unit.
 - `goalPricePerTH`: rough new ASIC price per TH/s, only used for the capex estimate.
-
-Before publishing, also put your BTC address in `.github/FUNDING.yml`. Never use a seed phrase there.
+  
 
 ## How the math works
 
